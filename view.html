@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Complaint Dashboard</title>
+
+<style>
+body {
+    font-family: 'Segoe UI';
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+}
+
+h1 {
+    text-align:center;
+    color:white;
+}
+
+.container {
+    width: 95%;
+    margin: 30px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    text-align:center;
+}
+
+/* Stats */
+.stats {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 15px;
+}
+
+.box {
+    background: #4facfe;
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+    width: 30%;
+}
+
+/* Search */
+input {
+    padding: 8px;
+    width: 250px;
+    margin-bottom: 10px;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #4facfe;
+    color: white;
+}
+
+td, th {
+    padding: 10px;
+}
+
+/* Buttons */
+button {
+    padding: 5px 10px;
+    margin: 2px;
+    background: #4facfe;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Customer Complaint System</h1>
+
+<div class="container">
+
+<h2>📊 Complaint Dashboard</h2>
+
+<div class="stats">
+    <div class="box">Total: <span id="total"></span></div>
+    <div class="box">Pending: <span id="pending"></span></div>
+    <div class="box">Resolved: <span id="resolved"></span></div>
+</div>
+
+<input type="text" id="search" placeholder="🔍 Search..." onkeyup="searchData()">
+
+<br>
+<a href="complaint.html">➕ Add Complaint</a>
+
+<table>
+<tr>
+<th>ID</th>
+<th>Product</th>
+<th>State</th>
+<th>Priority</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+<tbody id="data"></tbody>
+</table>
+
+</div>
+
+<script>
+
+let data = JSON.parse(localStorage.getItem("complaints")) || [];
+
+function loadTable(list){
+    let table = document.getElementById("data");
+    table.innerHTML = "";
+
+    if(list.length===0){
+        table.innerHTML="<tr><td colspan='6'>No Data 😔</td></tr>";
+        return;
+    }
+
+    list.forEach((c,i)=>{
+        table.innerHTML += `
+        <tr style="${c.status=='Resolved' ? 'color:green;font-weight:bold;' : ''}">
+        <td>${c.id}</td>
+        <td>${c.product}</td>
+        <td>${c.state}</td>
+        <td>${c.priority}</td>
+        <td>${c.status}</td>
+        <td>
+            <button onclick="resolve(${i})">Resolve</button>
+            <button onclick="del(${i})">Delete</button>
+        </td>
+        </tr>`;
+    });
+}
+
+function searchData(){
+    let value = document.getElementById("search").value.toLowerCase();
+    let filtered = data.filter(c => c.product.toLowerCase().includes(value));
+    loadTable(filtered);
+}
+
+function resolve(i){
+    data[i].status="Resolved";
+    localStorage.setItem("complaints", JSON.stringify(data));
+    update();
+}
+
+function del(i){
+    data.splice(i,1);
+    localStorage.setItem("complaints", JSON.stringify(data));
+    update();
+}
+
+function updateStats(){
+    document.getElementById("total").innerText = data.length;
+    document.getElementById("pending").innerText = data.filter(c=>c.status==="Pending").length;
+    document.getElementById("resolved").innerText = data.filter(c=>c.status==="Resolved").length;
+}
+
+function update(){
+    loadTable(data);
+    updateStats();
+}
+
+update();
+
+</script>
+
+</body>
+</html>
+
+
+   

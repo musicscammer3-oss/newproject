@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Complaint</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+}
+
+.container {
+    width: 350px;
+    margin: 60px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+input, select, textarea {
+    width: 90%;
+    padding: 10px;
+    margin: 8px;
+    border-radius: 8px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #4facfe;
+    color: white;
+    border: none;
+    border-radius: 8px;
+}
+</style>
+
+</head>
+<body>
+   
+
+<h1 style="text-align:center;color:white;">Customer Complaint System</h1>
+
+<div class="container">
+
+<h2>📝 Add Complaint</h2>
+
+<form onsubmit="saveData(event)">
+
+<input type="text" id="product" placeholder="📦 Product Name">
+
+<select id="type">
+    <option>Damaged</option>
+    <option>Wrong Product</option>
+    <option>Overpricing</option>
+</select>
+
+<select id="state">
+<option>Andhra Pradesh</option>
+<option>Arunachal Pradesh</option>
+<option>Assam</option>
+<option>Bihar</option>
+<option>Chhattisgarh</option>
+<option>Goa</option>
+<option>Gujarat</option>
+<option>Haryana</option>
+<option>Himachal Pradesh</option>
+<option>Jharkhand</option>
+<option>Karnataka</option>
+<option>Kerala</option>
+<option>Madhya Pradesh</option>
+<option>Maharashtra</option>
+<option>Manipur</option>
+<option>Meghalaya</option>
+<option>Mizoram</option>
+<option>Nagaland</option>
+<option>Odisha</option>
+<option>Punjab</option>
+<option>Rajasthan</option>
+<option>Sikkim</option>
+<option>Tamil Nadu</option>
+<option>Telangana</option>
+<option>Tripura</option>
+<option>Uttar Pradesh</option>
+<option>Uttarakhand</option>
+<option>West Bengal</option>
+<option>Delhi</option>
+<option>Jammu & Kashmir</option>
+<option>Ladakh</option>
+</select>
+    
+
+<select id="priority">
+    <option>Low</option>
+    <option>Medium</option>
+    <option>High</option>
+</select>
+
+<textarea id="desc" placeholder="✍ Complaint"></textarea>
+
+<input type="text" id="shop" placeholder="🏪 Shop Name">
+<input type="text" id="area" placeholder="📍 Area">
+
+<button type="submit">Submit</button>
+
+</form>
+
+<p id="msg"></p>
+
+<a href="index.html">⬅ Back</a>
+
+</div>
+
+<script>
+function saveData(e){
+    e.preventDefault();
+
+    let complaint = {
+        id: Date.now(),
+        product: product.value,
+        type: type.value,
+        state: state.value,
+        priority: priority.value,
+        desc: desc.value,
+        shop: shop.value,
+        area: area.value,
+        status: "Pending"
+    };
+
+    let data = JSON.parse(localStorage.getItem("complaints")) || [];
+    data.push(complaint);
+    localStorage.setItem("complaints", JSON.stringify(data));
+
+    msg.innerHTML="✅ Complaint Submitted!";
+    msg.style.color="green";
+
+    document.querySelector("form").reset();
+}
+</script>
+
+</body>
+</html>
+
+    
+
